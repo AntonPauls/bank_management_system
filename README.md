@@ -1,31 +1,31 @@
 # Bank Management System
 
-Учебное настольное приложение на Java и Swing. Сейчас реализован первый этап регистрации клиента — заполнение и сохранение анкеты в MySQL.
+A desktop banking application built with Java Swing as a learning project. The current version covers the first step of customer registration. Users can enter personal details and save them to MySQL.
 
-## Что уже работает
+## How registration works
 
-- Форма проверяет имя, дату рождения, выбор пола и семейного положения.
-- При нажатии **NEXT** приложение сохраняет 11 полей в таблицу `signup` через JDBC и `PreparedStatement`.
-- После успешной записи форма очищается и получает новый номер. При ошибке записи введённые данные остаются на экране.
+- The form requires a name, date of birth, gender, and marital status.
+- Clicking **NEXT** saves all 11 fields to the `signup` table using JDBC and a `PreparedStatement`.
+- After a successful save, the form clears and displays a new application number. If the insert fails, the form keeps the entered values.
 
-Открытие счёта, пополнение, снятие денег и смена PIN-кода пока в планах.
+Planned features include opening accounts, making deposits and withdrawals, and changing a PIN.
 
-## Запуск формы
+## Run the registration form
 
-1. Открой проект в IDE как Maven-проект с JDK 8 или новее.
-2. Создай в MySQL базу `bankmanagementsystem` и таблицу `signup`. [Список столбцов и типов](INTERVIEW_NOTES.md#как-связаны-java-и-таблица-signup) приведён в конспекте.
-3. Проверь параметры подключения в [Conn.java](src/main/java/org/example/Conn.java).
-4. Запусти метод `main` в [SingUpOne.java](src/main/java/org/example/SingUpOne.java).
+1. Open the project in your IDE as a Maven project using JDK 8 or later.
+2. In MySQL, create the `bankmanagementsystem` database and its `signup` table. See the [column names and data types](INTERVIEW_NOTES.md#как-связаны-java-и-таблица-signup) in the interview notes (in Russian).
+3. Check the MySQL connection settings in [Conn.java](src/main/java/org/example/Conn.java).
+4. Run the `main` method in [SingUpOne.java](src/main/java/org/example/SingUpOne.java).
 
-## Тесты
+## Run the tests
 
-Запусти `mvn test` из корня проекта. Для проверки записи используется временная база H2. Запускать MySQL не требуется.
+From the project root, run `mvn test`. The database tests use an in-memory H2 database, so you can run them without MySQL.
 
-| Тест в [AppTest.java](src/test/java/org/example/AppTest.java) | Что проверяет |
+| Test in [AppTest.java](src/test/java/org/example/AppTest.java) | What it verifies |
 |---|---|
-| `testSignupSavesAllFields` | В базу записалась ровно одна анкета, все 11 значений совпадают с исходными. |
-| `testNameWithApostropheIsPreserved` | Имя `Антон O'Connor` сохранилось без изменений. |
-| `testDuplicateFormNumberIsRejected` | База отклонила вторую анкету с тем же номером. |
-| `testClearFieldsResetsAllInputs` | После очистки пусты семь текстовых полей и дата, снят выбор в обеих группах. |
+| `testSignupSavesAllFields` | Exactly one row is saved, and all 11 values match the input. |
+| `testNameWithApostropheIsPreserved` | A name containing Cyrillic characters and an apostrophe is saved unchanged. |
+| `testDuplicateFormNumberIsRejected` | The database rejects a second application with the same number. |
+| `testClearFieldsResetsAllInputs` | Resetting the form clears seven text fields, the date, and both radio button selections. |
 
-[Подробный разбор тестов для собеседования](INTERVIEW_NOTES.md#7-что-доказывают-тесты)
+[Detailed test walkthrough in Russian](INTERVIEW_NOTES.md#7-что-доказывают-тесты)
