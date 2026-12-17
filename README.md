@@ -1,24 +1,31 @@
-“Bank management system aka ATM Simulator System”.
-It functions similarly to the normal ATM. This ATM Simulator 
-System has functionalities like Opening Banking Account,
-Deposit, Withdrawl, MiniStatement, Pin Change etc
+# Bank Management System
 
-Desktop Based Application
-Using Swing(a concept of java)
+Учебное настольное приложение на Java и Swing. Сейчас реализован первый этап регистрации клиента — заполнение и сохранение анкеты в MySQL.
 
-Used be:
-Swing & AWT
-MYSql DB
+## Что уже работает
 
-welcom to ATM
-Application form
-    additional detail
-        region 
-        category
-        education
-        occupation
-        oan number
-        Aadhar number
-        sernior citizen
-        existing acount
-    account details
+- Форма проверяет имя, дату рождения, выбор пола и семейного положения.
+- При нажатии **NEXT** приложение сохраняет 11 полей в таблицу `signup` через JDBC и `PreparedStatement`.
+- После успешной записи форма очищается и получает новый номер. При ошибке записи введённые данные остаются на экране.
+
+Открытие счёта, пополнение, снятие денег и смена PIN-кода пока в планах.
+
+## Запуск формы
+
+1. Открой проект в IDE как Maven-проект с JDK 8 или новее.
+2. Создай в MySQL базу `bankmanagementsystem` и таблицу `signup`. [Список столбцов и типов](INTERVIEW_NOTES.md#как-связаны-java-и-таблица-signup) приведён в конспекте.
+3. Проверь параметры подключения в [Conn.java](src/main/java/org/example/Conn.java).
+4. Запусти метод `main` в [SingUpOne.java](src/main/java/org/example/SingUpOne.java).
+
+## Тесты
+
+Запусти `mvn test` из корня проекта. Для проверки записи используется временная база H2. Запускать MySQL не требуется.
+
+| Тест в [AppTest.java](src/test/java/org/example/AppTest.java) | Что проверяет |
+|---|---|
+| `testSignupSavesAllFields` | В базу записалась ровно одна анкета, все 11 значений совпадают с исходными. |
+| `testNameWithApostropheIsPreserved` | Имя `Антон O'Connor` сохранилось без изменений. |
+| `testDuplicateFormNumberIsRejected` | База отклонила вторую анкету с тем же номером. |
+| `testClearFieldsResetsAllInputs` | После очистки пусты семь текстовых полей и дата, снят выбор в обеих группах. |
+
+[Подробный разбор тестов для собеседования](INTERVIEW_NOTES.md#7-что-доказывают-тесты)
